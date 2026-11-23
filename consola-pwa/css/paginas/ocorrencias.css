@@ -1,0 +1,400 @@
+/* =====================================================================================
+   css/paginas/ocorrencias.css — estilos próprios das páginas das ocorrências
+   -------------------------------------------------------------------------------------
+   Carregado pelas páginas (js/paginas/ocorrencias-comum.js → carregarEstilos()).
+   Usa as variáveis e o vocabulário de estilos.css; aqui só ficam os detalhes destas páginas:
+   1. Lista  2. Nova ocorrência  3. Detalhe (cabeçalho, «Percurso da ocorrência», cartões, ações,
+   equipa, fotografias)  4. Modal "Enviar equipa"  5. Ecrãs mais pequenos
+   ===================================================================================== */
+
+/* -------------------------------------------------------------------------------------
+   1. Lista (#/ocorrencias)
+   ------------------------------------------------------------------------------------- */
+.oc-lista .cabecalho-pagina { margin-bottom: var(--e-4); }
+.oc-lista .abas { margin-bottom: var(--e-4); }
+.oc-lista .aba-contador { font-variant-numeric: tabular-nums; }
+.oc-lista .barra-filtros { margin-bottom: var(--e-3); }
+.oc-total { white-space: nowrap; }
+/* os nomes das unidades são longos: o seletor não pode ocupar a linha toda */
+.barra-filtros .oc-filtro-unidade { width: 260px; min-width: 0; max-width: 260px; }
+.oc-chips { margin-bottom: var(--e-4); }
+.oc-tabela { transition: opacity var(--transicao); }
+.oc-tabela.a-carregar { opacity: .55; pointer-events: none; }
+.oc-tabela > .esqueleto { padding: var(--e-5); }
+
+.oc-tabela .numero-oc { display: block; text-decoration: none; }
+.oc-tabela .numero-oc:hover { text-decoration: underline; }
+.oc-tipo-mini {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 3px;
+  font-size: 11px; font-weight: 600; color: var(--cor-texto-fraco); white-space: nowrap;
+}
+.oc-minha-parte { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--cor-texto-suave); }
+.oc-local {
+  font-size: 13px; color: var(--cor-texto); overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere;
+}
+.oc-celula-estado { align-items: flex-start; gap: 4px; }
+.oc-celula-estado .celula-sub { display: inline-flex; align-items: center; gap: 4px; color: #92400e; }
+
+.oc-equipa-mini { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--cor-texto-suave); }
+.oc-equipa-mini > span:first-child { display: inline-flex; align-items: center; gap: 4px; }
+.oc-equipa-barra { display: block; width: 56px; height: 4px; border-radius: 999px; background: #e7ecf2; overflow: hidden; }
+.oc-equipa-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--cor-sucesso); }
+
+/* Urgentes abertas: fundo .linha-destaque; a barra à esquerda mostra a cor do ESTADO (estilos.css) */
+.tabela tbody tr.oc-linha-urgente td:first-child { box-shadow: inset 4px 0 0 var(--linha-cor, var(--cor-perigo)); }
+/* Fechadas (encerradas/arquivadas): menos destaque */
+.tabela tbody tr.oc-linha-fechada .celula-titulo { font-weight: 500; color: var(--cor-texto-suave); }
+/* Linha que acabou de mudar (atualização em tempo real) */
+.tabela tbody tr.oc-linha-atualizada td { animation: ocRealce 2.6s ease; }
+@keyframes ocRealce { 0%, 30% { background: #fff4cc; } 100% { background: transparent; } }
+
+/* -------------------------------------------------------------------------------------
+   2. Nova ocorrência (#/ocorrencias/nova)
+   ------------------------------------------------------------------------------------- */
+.oc-passo {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--cor-primaria); color: #fff; font-size: 12px; font-weight: 700; flex: none;
+}
+/* o <form> tem a classe .formulario (display:block) — aqui tem de ser a grelha de 2 colunas */
+.oc-nova .oc-nova-form.grelha-principal { display: grid; }
+.oc-nova .coluna-lateral { position: sticky; top: calc(var(--altura-topo) + var(--e-5)); }
+.oc-nova .cartao-cabecalho { margin-bottom: var(--e-4); }
+
+.oc-sugestao {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: var(--e-2); padding: 9px 12px;
+  border: 1px solid #bfe5cd; border-radius: var(--raio-medio); background: #effaf3; color: #14532d; font-size: 13px;
+}
+.oc-sugestao > .icone { flex: none; }
+.oc-sugestao.aviso { border-color: #f1df9f; background: #fdf7e6; color: #774f00; align-items: flex-start; flex-wrap: nowrap; }
+.oc-sugestao-nome { font-weight: 600; }
+
+.oc-mapa-escolha { height: 280px; }
+.oc-mapa-escolha.leaflet-container { cursor: crosshair; }
+.oc-coordenadas { display: flex; align-items: center; gap: 6px; margin-top: var(--e-2); color: var(--cor-texto-suave); }
+.oc-coordenadas .link-botao { margin-left: auto; }
+
+.oc-rgpd { justify-content: flex-end; }
+.oc-rgpd p {
+  display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 12px;
+  border: 1px solid var(--cor-borda-suave); border-radius: var(--raio-medio); background: var(--cor-superficie-2);
+}
+.oc-rgpd p .icone { margin-top: 2px; color: var(--cor-acento); }
+
+.oc-prioridades { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.oc-prioridades .opcao-radio { padding: 8px 10px !important; align-items: center; }
+.oc-prioridades .opcao-rotulo { display: inline-flex; align-items: center; gap: 4px; }
+.oc-nova-erro { margin: var(--e-4) 0 0; }
+.oc-nova-botoes { display: flex; flex-direction: column; gap: var(--e-2); margin-top: var(--e-5); }
+
+/* -------------------------------------------------------------------------------------
+   3. Detalhe (#/ocorrencias/:id)
+   ------------------------------------------------------------------------------------- */
+/* a coluna lateral pode ser mais alta do que o ecrã: não fica "agarrada" ao topo */
+.oc-detalhe .detalhe-lateral { position: static; }
+.oc-sem-acesso { max-width: 680px; margin: var(--e-8) auto; }
+
+.oc-cabecalho .cabecalho-detalhe-topo { gap: 8px; }
+.oc-voltar { width: 32px; height: 32px; margin-left: -8px; }
+.oc-numero { font-size: 14px; }
+.oc-cabecalho-espaco { flex: 1; }
+.oc-atualizada { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.oc-cabecalho .cabecalho-detalhe-titulo { font-size: 22px; }
+.oc-cabecalho .cabecalho-detalhe-meta strong { color: var(--cor-texto); font-weight: 600; }
+
+.oc-cabecalho-rodape {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-6);
+  margin-top: var(--e-4); padding-top: var(--e-4); border-top: 1px solid var(--cor-borda-suave);
+}
+.oc-percurso-caixa { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.oc-rotulo-mini { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--cor-texto-fraco); }
+.oc-percurso { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+/* unidades anteriores do percurso: contorno em vez de transparência (contraste ≥ 4,5:1) */
+.oc-percurso-passo { display: inline-flex; }
+.oc-percurso-passo:not(.atual) .sigla { background: #fff; color: color-mix(in srgb, var(--sigla-cor) 70%, #000); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sigla-cor) 50%, #fff); }
+.oc-percurso-passo.atual { opacity: 1; }
+.oc-percurso-passo.atual .sigla { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sigla-cor); }
+.oc-percurso-seta { color: var(--cor-texto-fraco); }
+.oc-unidade-atual-nome { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-previsao-mini {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--cor-borda); background: var(--cor-superficie-2); font-size: 13px;
+}
+.oc-previsao-mini.destaque { border-color: #f3d9a4; background: #fdf3e1; color: #7c4a03; }
+.oc-equipa-resumo { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--cor-texto-suave); }
+.oc-equipa-resumo .progresso { min-width: 90px; }
+
+/* «Percurso da ocorrência» — DIREÇÃO B (marcas grandes, traço grosso verde-água nas etapas feitas, etapa
+   atual na COR DO ESTADO com halo, «em espera» como pastilha âmbar sólida, «arquivada» como fim cinzento-escuro).
+   Classes da etapa (ocorrencia-detalhe.js): .feita · .atual · .por-fazer · .saltada · .em-espera · .fim · .arquivada
+   --estado-cor: cor do estado atual, posta no <ol class="oc-etapas-lista"> (sem ela usa a cor primária). */
+.oc-etapas { margin-bottom: var(--e-4); padding: 14px 20px 18px; }
+.oc-etapas .cartao-cabecalho { align-items: center; margin-bottom: 16px; }
+.oc-etapas-lista { list-style: none; margin: 0; padding: 0; display: flex; }
+.oc-etapa { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; padding: 0 4px; text-align: center; }
+/* traço que liga à etapa anterior (por trás das marcas) */
+.oc-etapa + .oc-etapa::before {
+  content: ""; position: absolute; top: 15px; left: calc(-50% + 22px); right: calc(50% + 22px); height: 4px;
+  border-radius: 4px; background: #e2e7ed;
+}
+.oc-etapa.feita::before, .oc-etapa.saltada::before { background: var(--cor-acento); }
+.oc-etapa.atual::before { background: linear-gradient(90deg, var(--cor-acento), color-mix(in srgb, var(--estado-cor, var(--cor-primaria)) 80%, #000)); }
+.oc-etapa.arquivada::before,
+.oc-etapas-lista:has(.oc-etapa.arquivada) .oc-etapa.saltada::before { background: repeating-linear-gradient(90deg, #c3ccd7 0 6px, transparent 6px 11px); }
+.oc-etapa-bola {
+  position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: #e6ebf0; color: var(--cor-texto-suave); font-family: var(--fonte-numeros); font-size: 14px; font-weight: 600;
+}
+.oc-etapa.feita .oc-etapa-bola { background: var(--cor-primaria); color: #fff; }
+.oc-etapa.saltada .oc-etapa-bola { background: #fff; border: 2px dashed var(--cor-acento); color: var(--cor-primaria); }
+/* etapas que não chegaram a acontecer porque a ocorrência foi arquivada: cinzento tracejado */
+.oc-etapas-lista:has(.oc-etapa.arquivada) .oc-etapa.saltada .oc-etapa-bola { border-color: #c3ccd7; color: var(--cor-texto-fraco); }
+.oc-etapa.atual .oc-etapa-bola {
+  width: 38px; height: 38px; margin-top: -2px; background: color-mix(in srgb, var(--estado-cor, var(--cor-primaria)) 80%, #000); color: #fff;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--estado-cor, var(--cor-primaria)) 22%, #fff);
+}
+.oc-etapa.fim.feita .oc-etapa-bola { background: var(--cor-sucesso); box-shadow: 0 0 0 5px #d5eedd; }
+.oc-etapa.fim.arquivada .oc-etapa-bola { background: #334155; box-shadow: 0 0 0 5px #e2e7ed; }
+.oc-etapa-texto { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.oc-etapa-rotulo { font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--cor-texto); }
+.oc-etapa.por-fazer .oc-etapa-rotulo, .oc-etapa.saltada .oc-etapa-rotulo { font-weight: 600; color: var(--cor-texto-suave); }
+.oc-etapa.atual .oc-etapa-rotulo { color: color-mix(in srgb, var(--estado-cor, var(--cor-primaria)) 78%, #000); }
+.oc-etapa.fim.feita .oc-etapa-rotulo { color: #14532d; }
+.oc-etapa.fim.arquivada .oc-etapa-rotulo { color: #1e293b; }
+.oc-etapa-data { font-family: var(--fonte-numeros); font-size: 12.5px; color: var(--cor-texto-suave); font-variant-numeric: tabular-nums; }
+.oc-etapa-pausa {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; padding: 3px 9px; border-radius: 6px;
+  background: #b45309; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.oc-etapa-previsao { font-size: 12px; font-weight: 700; color: #92400e; }
+
+.oc-avisos:empty { display: none; }
+.oc-avisos { display: flex; flex-direction: column; gap: var(--e-2); margin-bottom: var(--e-5); }
+.oc-avisos .banner { margin: 0; align-items: flex-start; }
+.oc-avisos .banner > .icone { margin-top: 1px; }
+.oc-banner-espera { border-left: 4px solid #b45309; }
+.oc-banner-texto { margin: 4px 0 0; white-space: pre-line; }
+
+.oc-texto-longo { margin: 0 0 var(--e-4); font-size: 14.5px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.oc-info { padding-top: var(--e-4); border-top: 1px solid var(--cor-borda-suave); }
+.oc-info-sub { display: block; margin-top: 1px; font-size: 12px; font-weight: 400; color: var(--cor-texto-suave); }
+.oc-municipe {
+  display: flex; align-items: center; gap: var(--e-3); margin-top: var(--e-4); padding: 12px 14px;
+  border: 1px solid var(--cor-borda); border-radius: var(--raio-medio); background: var(--cor-superficie-2);
+}
+.oc-municipe-dados { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.oc-municipe-dados .texto-suave { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; }
+.oc-rgpd.texto-fraco { display: inline-flex; align-items: center; gap: 4px; align-self: flex-end; white-space: nowrap; }
+
+.oc-carta {
+  padding: 16px 18px; border: 1px solid #cfe9da; border-left: 4px solid #166534; border-radius: var(--raio-medio);
+  background: #f6fbf8; font-size: 14px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere;
+}
+.oc-morada { display: flex; flex-direction: column; gap: 2px; margin: 0 0 var(--e-3); }
+.oc-local-mapa .mapa { margin-top: var(--e-1); }
+/* «Como chegar» e «Abrir no OpenStreetMap» no cabeçalho do cartão Localização */
+.oc-local-links { justify-content: flex-end; gap: 4px var(--e-4); }
+
+/* Cartão "Ações" */
+.oc-acao-principal { height: 48px; font-size: 15px; }
+.oc-dica { margin: var(--e-2) 0 0; font-size: 12.5px; color: var(--cor-texto-suave); line-height: 1.45; }
+.oc-acoes-lista { display: flex; flex-direction: column; gap: var(--e-2); margin-top: var(--e-4); }
+.oc-acoes .cartao-cabecalho + .oc-acoes-lista { margin-top: 0; }
+.oc-acoes-discretas {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--e-3); padding-top: var(--e-3); border-top: 1px solid var(--cor-borda-suave);
+}
+.oc-acoes-discretas .btn { color: var(--cor-texto-suave); }
+.oc-acoes-discretas .btn:hover { color: var(--cor-texto); background: #eef2f6; }
+.oc-so-leitura { margin: 0; }
+
+/* Passos do elemento da equipa (A caminho → No local → Concluído) */
+.oc-passos { display: flex; gap: 4px; margin: 0 0 var(--e-4); padding: 0; list-style: none; }
+.oc-passo-item {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 600; color: var(--cor-texto-fraco); text-align: center;
+}
+.oc-passo-item:not(:first-child)::before {
+  content: ""; position: absolute; top: 12px; right: calc(50% + 14px); width: calc(100% - 24px); height: 2px;
+  border-radius: 2px; background: #e3e8ee;
+}
+.oc-passo-bola {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; z-index: 1;
+  background: #eef2f6; color: var(--cor-texto-suave); font-size: 12px; font-weight: 700;
+}
+.oc-passo-item.feito { color: var(--cor-sucesso); }
+.oc-passo-item.feito .oc-passo-bola { background: var(--cor-sucesso); color: #fff; }
+.oc-passo-item.feito::before { background: var(--cor-sucesso) !important; }
+.oc-passo-item.seguinte { color: var(--cor-primaria); }
+.oc-passo-item.seguinte .oc-passo-bola { background: var(--cor-primaria); color: #fff; box-shadow: 0 0 0 4px var(--cor-primaria-clara); }
+
+/* Cartão "Equipa" */
+.oc-equipa > .progresso { margin-bottom: var(--e-3); }
+.oc-instrucoes {
+  display: flex; gap: 8px; margin-bottom: var(--e-1); padding: 10px 12px; border-radius: var(--raio-medio);
+  background: var(--cor-superficie-2); border: 1px solid var(--cor-borda-suave); font-size: 13px;
+}
+.oc-instrucoes > .icone { margin-top: 2px; color: var(--cor-primaria); }
+.oc-instrucoes p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.oc-membro { align-items: flex-start; }
+.oc-membro .avatar { margin-top: 2px; }
+.oc-membro .membro-acoes { flex-direction: column; align-items: flex-end; gap: 4px; }
+.oc-membro-contacto { display: flex !important; flex-wrap: wrap; gap: 2px 10px; white-space: normal !important; margin-top: 2px; }
+.oc-membro-contacto a, .oc-membro-contacto .link-telefone { display: inline-flex; align-items: center; gap: 3px; color: inherit; text-decoration: none; font-size: inherit; }
+.oc-membro-contacto a:hover, .oc-membro-contacto .link-telefone:hover { color: var(--cor-primaria); }
+.oc-visto, .oc-nao-visto { display: inline-flex; align-items: center; gap: 3px; }
+.oc-nao-visto { color: #a16207; }
+.oc-remover { width: 28px; height: 28px; }
+.oc-remover:hover { color: var(--cor-perigo); background: #fdecec; }
+.oc-membro.anterior .membro-nome { color: var(--cor-texto-suave); }
+.oc-membro.anterior .avatar { filter: grayscale(.7); }
+.oc-anteriores { margin-top: var(--e-2); }
+.oc-anteriores summary {
+  display: flex; align-items: center; gap: 4px; padding-top: var(--e-2); list-style: none; cursor: pointer;
+  font-size: 12.5px; font-weight: 600; color: var(--cor-texto-suave);
+}
+.oc-anteriores summary::-webkit-details-marker { display: none; }
+.oc-anteriores summary .icone { transition: transform var(--transicao); }
+.oc-anteriores[open] summary .icone { transform: rotate(90deg); }
+
+/* Cartão "Fotografias" */
+.oc-galeria { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-2); }
+.oc-miniatura {
+  position: relative; aspect-ratio: 1; padding: 0; overflow: hidden; cursor: zoom-in;
+  border: 1px solid var(--cor-borda); border-radius: var(--raio-medio); background: #eef2f6;
+}
+.oc-miniatura img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease; }
+.oc-miniatura:hover img { transform: scale(1.04); }
+.oc-miniatura:focus-visible { outline: none; box-shadow: var(--anel-foco); }
+.oc-miniatura-legenda {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; text-align: left;
+  font-size: 10.5px; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgba(15, 23, 42, .65));
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.oc-usar-modelo { align-self: flex-start; margin-top: -8px; }
+.oc-foto-previa img { display: block; max-width: 100%; max-height: 46vh; margin: 0 auto var(--e-4); border-radius: var(--raio-medio); }
+
+/* -------------------------------------------------------------------------------------
+   4. Modal "Enviar equipa"
+   ------------------------------------------------------------------------------------- */
+.oc-se-resumo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: var(--e-3); padding: 10px 12px;
+  border: 1px solid var(--cor-borda-suave); border-radius: var(--raio-medio); background: var(--cor-superficie-2); font-size: 13.5px;
+}
+.oc-se-resumo-texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-se-barra { display: flex; align-items: center; gap: var(--e-3); margin-bottom: 10px; }
+.oc-se-barra .pesquisa { flex: 1; max-width: 420px; }
+.oc-se-interruptor {
+  height: 36px; padding: 0 12px; border: 1px solid var(--cor-borda-forte); border-radius: 999px; background: #fff; font-weight: 600;
+}
+.oc-se-interruptor:has(input:checked) { border-color: var(--cor-sucesso); background: #effaf3; color: #14532d; }
+.oc-se-interruptor input { accent-color: var(--cor-sucesso); }
+.oc-se-contador { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--cor-primaria); white-space: nowrap; }
+.oc-se-unidades { margin-bottom: 10px; }
+.oc-se-unidades:empty { display: none; }
+/* a lista encolhe com a altura do ecrã para as instruções e o botão ficarem sempre à vista (1280×720 incluído) */
+.oc-se-lista { max-height: max(170px, calc(84vh - 430px)); min-height: 120px; }
+.oc-seletor-equipa textarea.controlo { min-height: 58px; }
+.oc-se-membro {
+  display: grid !important; grid-template-columns: 18px 34px minmax(0, 1fr) 104px 200px 140px; align-items: center; gap: 12px;
+}
+/* sem a extensão da assiduidade: não há a coluna da situação do dia */
+.oc-seletor-equipa.sem-assiduidade .oc-se-membro { grid-template-columns: 18px 34px minmax(0, 1fr) 104px 140px; }
+.oc-se-membro.ja-na-equipa { cursor: default; border-style: dashed; background: #f8f5ff; }
+.oc-se-membro.indisponivel:not(.selecionado) { background: #fafbfc; }
+.oc-se-terreno { display: inline-flex; vertical-align: -2px; color: #b45309; }
+.oc-se-unidade { min-width: 0; }
+.oc-se-situacao { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.oc-se-detalhe { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: var(--cor-texto-fraco); }
+.oc-se-tarefas { justify-self: end; }
+.oc-se-escondidos { margin: var(--e-2) 2px 0; }
+.oc-se-selecionados { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: var(--e-3) 0 var(--e-4); }
+.oc-se-selecionados:empty { margin: var(--e-2) 0; }
+.oc-se-selecionados .oc-rotulo-mini { margin-right: 4px; }
+.oc-se-escolhido {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 2px 2px 3px; border-radius: 999px;
+  background: var(--cor-primaria-clara); color: var(--cor-primaria); font-size: 12.5px; font-weight: 600;
+}
+.oc-se-escolhido .btn-icone { width: 22px; height: 22px; border-radius: 50%; color: var(--cor-primaria); }
+
+/* -------------------------------------------------------------------------------------
+   5. Ecrãs mais pequenos (1280×720 no projetor, portáteis)
+   ------------------------------------------------------------------------------------- */
+@media (max-width: 1365px) {
+  .oc-se-membro { grid-template-columns: 18px 34px minmax(0, 1fr) 96px 170px 124px; gap: 10px; }
+  .oc-seletor-equipa.sem-assiduidade .oc-se-membro { grid-template-columns: 18px 34px minmax(0, 1fr) 96px 124px; }
+  .oc-unidade-atual-nome { display: none; }
+  .oc-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .oc-nova .coluna-lateral { position: static; }
+}
+@media (max-width: 900px) {
+  .oc-se-membro, .oc-seletor-equipa.sem-assiduidade .oc-se-membro { grid-template-columns: 18px 34px minmax(0, 1fr); }
+  .oc-se-unidade, .oc-se-tarefas { display: none; }
+  .oc-se-situacao { grid-column: 3; }
+  .oc-se-barra { flex-wrap: wrap; }
+  /* «Percurso da ocorrência» na VERTICAL (Direção B): o traço vai de cada etapa até à seguinte (cor da seguinte) */
+  .oc-etapas { padding: 14px 14px 6px; }
+  .oc-etapas-lista { flex-direction: column; }
+  .oc-etapa { flex: none; flex-direction: row; align-items: flex-start; gap: 14px; padding: 0 0 14px; text-align: left; }
+  .oc-etapa + .oc-etapa::before { display: none; }
+  .oc-etapa:not(:last-child)::after {
+    content: ""; position: absolute; left: 15px; top: 36px; bottom: 2px; width: 4px; border-radius: 4px; background: #e2e7ed;
+  }
+  .oc-etapa:has(+ .oc-etapa.feita)::after, .oc-etapa:has(+ .oc-etapa.saltada)::after { background: var(--cor-acento); }
+  .oc-etapa:has(+ .oc-etapa.atual)::after { background: linear-gradient(180deg, var(--cor-acento), color-mix(in srgb, var(--estado-cor, var(--cor-primaria)) 80%, #000)); }
+  .oc-etapa:has(+ .oc-etapa.arquivada)::after,
+  .oc-etapas-lista:has(.oc-etapa.arquivada) .oc-etapa:has(+ .oc-etapa.saltada)::after { background: repeating-linear-gradient(180deg, #c3ccd7 0 6px, transparent 6px 11px); }
+  .oc-etapa.atual .oc-etapa-bola { margin: -2px -2px 0; }
+  .oc-etapa-texto { align-items: flex-start; padding-top: 6px; }
+  .oc-etapa-pausa { margin-top: 6px; }
+}
+@media (max-width: 1100px) {
+  .oc-etapa-data { white-space: normal; }
+}
+@media (max-width: 720px) {
+  /* Munícipe: a nota RGPD passa para uma linha própria (antes sobrepunha-se ao contacto a 390 px) */
+  .oc-municipe { flex-wrap: wrap; }
+  .oc-rgpd.texto-fraco { flex-basis: 100%; align-self: auto; white-space: normal; padding-left: 48px; }
+
+  /* Detalhe no telemóvel: o cartão «Ações» sobe para logo a seguir ao percurso (decidir primeiro, ler depois).
+     As duas colunas deixam de ser caixas (display: contents) e os cartões ficam numa só coluna ordenada. */
+  .oc-detalhe .detalhe { display: flex; flex-direction: column; gap: var(--e-4); }
+  .oc-detalhe .detalhe-principal, .oc-detalhe .detalhe-lateral { display: contents; }
+  .oc-detalhe .oc-acoes { order: -1; }
+
+  /* Lista: filtros compactos (seletores lado a lado, estados numa fila que desliza) */
+  .oc-lista .barra-filtros { gap: 8px; }
+  .oc-lista .barra-filtros .pesquisa { max-width: none; flex-basis: 100%; }
+  .oc-lista .barra-filtros > .controlo, .oc-lista .barra-filtros > .oc-filtro-unidade { flex: 1 1 140px; width: auto; min-width: 0; max-width: none; }
+  .oc-lista .barra-filtros .espacador { display: none; }
+  .oc-total { flex-basis: 100%; }
+  .oc-chips { flex-wrap: nowrap; overflow-x: auto; margin-right: -12px; padding: 2px 12px 4px 2px; scrollbar-width: none; }
+  .oc-chips .chip-filtro { flex: none; }
+
+  /* Lista: cada ocorrência passa a um cartão com a barra da cor do estado à esquerda */
+  .oc-tabela .tabela-contentor { overflow: visible; }
+  .oc-tabela .tabela, .oc-tabela .tabela tbody { display: block; }
+  .oc-tabela .tabela thead { display: none; }
+  .oc-tabela .tabela tbody tr[data-indice] {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "num estado" "assunto assunto" "local local" "unidade prioridade";
+    gap: 5px 10px; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--cor-borda-suave);
+    box-shadow: inset 4px 0 0 var(--linha-cor, transparent);
+  }
+  .oc-tabela .tabela tbody tr[data-indice] td { display: block; height: auto; padding: 0; border: 0; background: none !important; box-shadow: none !important; }
+  .oc-tabela .tabela tbody tr[data-indice] td:nth-child(1) { grid-area: num; display: flex; align-items: baseline; gap: 8px; }
+  .oc-tabela .tabela tbody tr[data-indice] td:nth-child(2) { grid-area: assunto; }
+  .oc-tabela .tabela tbody tr[data-indice] td:nth-child(3) { grid-area: local; }
+  .oc-tabela .tabela tbody tr[data-indice] td:nth-child(4) { grid-area: unidade; align-self: center; }
+  .oc-tabela .tabela tbody tr[data-indice] td:nth-child(5) { grid-area: estado; justify-self: end; }
+  .oc-tabela .tabela tbody tr[data-indice] td:nth-child(6) { grid-area: prioridade; justify-self: end; align-self: center; }
+  .oc-tabela .tabela tbody tr[data-indice] td:nth-child(n+7) { display: none; }
+  .oc-tabela .numero-oc { display: inline; }
+  .oc-tabela .oc-tipo-mini { margin-top: 0; }
+  .oc-tabela .oc-celula-estado { align-items: flex-end; }
+  .oc-tabela .oc-local { -webkit-line-clamp: 1; color: var(--cor-texto-suave); }
+  .oc-tabela .tabela td:nth-child(3) .celula-sub { display: none; }
+  .oc-tabela .tabela td:nth-child(4) .celula-principal { flex-direction: row; gap: 6px; align-items: baseline; }
+  .tabela tbody tr.oc-linha-urgente { background: #fff6f5; }
+  .oc-tabela .tabela tbody tr.linha-vazia, .oc-tabela .tabela tbody tr.linha-vazia td { display: block; }
+}

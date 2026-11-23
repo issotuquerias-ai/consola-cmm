@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  Consola CMM — consola interna (SIMULAÇÃO) para os serviços do Município do Montijo.
+  Projeto escolar (PAP, curso TGPSI). Não é um sistema oficial do Município.
+  Toda a interface é desenhada por js/app.js dentro de <div id="app">.
+-->
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consola CMM — simulação PAP (Município do Montijo)</title>
+  <meta name="description" content="Consola de serviços municipais (simulação): queixas e ocorrências, equipas e assiduidade, obras e Proteção Civil.">
+  <meta name="theme-color" content="#0a2f52">
+  <meta name="color-scheme" content="light">
+  <meta name="application-name" content="Consola CMM">
+  <meta name="apple-mobile-web-app-title" content="Consola CMM">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="/icons/emblema.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <!-- carregar já os módulos principais (o browser descarrega-os em paralelo) -->
+  <link rel="modulepreload" href="/js/app.js">
+  <link rel="modulepreload" href="/js/ui.js">
+  <link rel="modulepreload" href="/js/layout.js">
+  <link rel="modulepreload" href="/js/router.js">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>
+    <div class="sem-js">
+      <h1>Consola CMM</h1>
+      <p>Esta aplicação precisa de JavaScript. Ative o JavaScript no seu browser e volte a abrir a página.</p>
+    </div>
+  </noscript>
+</body>
+</html>

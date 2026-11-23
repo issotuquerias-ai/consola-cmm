@@ -1,0 +1,233 @@
+/* =====================================================================================
+   css/paginas/obras.css — estilos das páginas "Obras do concelho" e "Detalhe da obra"
+   -------------------------------------------------------------------------------------
+   Carregado pelas próprias páginas (paginas/obras-comum.js → garantirEstilosObras()) e pela
+   camada "Obras" do Mapa do concelho (paginas/mapa.js: o popup das obras é o mesmo).
+   Usa as variáveis e as classes de estilos.css (cartões, chips, tabelas, mapas...);
+   aqui só fica o que é específico das obras:
+     .obras-kpis · .obras-controlos · .badge-atrasada · .badge-vistorias · .legenda-mapa · .popup-obra
+     .execucao · .obra-info · .percurso (passos) · .percurso-nota · .acao-obra · .vistoria-pendente
+     .tecnicos-barra / .tecnico-opcao (seletor de técnicos da vistoria) · .mapa-escolha (mapa do formulário)
+   ===================================================================================== */
+
+/* ---------- Lista: indicadores e filtros ---------- */
+.obras-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: var(--e-5); }
+.obras-controlos .controlo { min-width: 0; }
+.obras-controlos select.controlo { width: 190px; }
+.obras-controlos .pesquisa { flex: 1 1 260px; max-width: 420px; }
+.obras-grupos { margin-bottom: var(--e-4); }
+.obras-grupos .chip-filtro { height: 28px; padding: 0 10px; gap: 5px; font-size: 12.5px; }
+.obras-grupos .chip-ponto { width: 7px; height: 7px; border-radius: 50%; }
+.obras-grupos .chip-filtro .icone { margin-right: -2px; }
+.filtro-atrasadas .icone { color: var(--cor-perigo); }
+
+.obras-lista .cartao-cabecalho, .obras-mapa-cartao .cartao-cabecalho { align-items: center; }
+.obras-lista .cartao-titulo span, .obras-mapa-cartao .cartao-titulo span { font-variant-numeric: tabular-nums; }
+
+/* Tabela */
+.obras-tabela .tabela td { height: 56px; }
+.obras-tabela .numero-oc { font-size: 12px; }
+.celula-codigo { gap: 4px; align-items: flex-start; }
+.celula-codigo .etiqueta { height: 20px; padding: 0 7px; font-size: 11px; }
+.segmentado-zonas button { height: 26px; padding: 0 10px; font-size: 12.5px; }
+.obras-freguesia { display: block; font-size: 13px; line-height: 1.3; }
+.obras-tecnico { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; }
+.obras-tabela .progresso { min-width: 96px; }
+.obras-tabela tr.obra-atrasada td:first-child { box-shadow: inset 3px 0 0 var(--cor-perigo); }
+
+.badge-atrasada {
+  display: inline-flex; align-items: center; gap: 4px; width: fit-content; margin-top: 2px; padding: 1px 7px;
+  border-radius: 999px; background: #fdecec; color: #b91c1c; font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.badge-atrasada.grande { height: 24px; margin-top: 0; padding: 0 10px; font-size: 12px; }
+.info-item dd .badge-atrasada { margin-left: 6px; vertical-align: 1px; }
+.badge-vistorias {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px;
+  background: #fff1e6; color: #c2410c; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* Mapa da lista */
+.obras-mapa.mapa.grande { height: 520px; }
+.legenda-mapa { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: var(--e-3); font-size: 12.5px; }
+.legenda-item { display: inline-flex; align-items: center; gap: 6px; }
+.legenda-item strong { font-variant-numeric: tabular-nums; color: var(--cor-texto-suave); }
+.legenda-marca { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(16, 24, 40, .2); flex: none; }
+.legenda-marca.atrasada { background: #fff; border: 3px solid #dc2626; box-shadow: none; }
+
+.popup-obra { display: flex; flex-direction: column; gap: 5px; min-width: 220px; max-width: 260px; }
+/* padding-right: o chip do estado não fica por baixo do «×» (fechar) do Leaflet */
+.popup-obra-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 14px; }
+/* num mapa estreito (telemóvel) o popup pode ficar mais estreito do que os 220 px de cima */
+@container (max-width: 340px) {
+  .popup-obra { min-width: 0; }
+}
+.popup-obra-titulo { font-size: 13.5px; line-height: 1.3; }
+.popup-obra-meta { font-size: 12px; color: var(--cor-texto-suave); }
+.popup-obra-atraso { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #b91c1c; }
+.popup-obra a { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; text-decoration: none; }
+
+/* ---------- Detalhe: cabeçalho, execução e dados ---------- */
+.voltar-obras { margin-bottom: var(--e-3); }
+.obra-cabecalho .obra-codigo { font-size: 13.5px; }
+.obra-cabecalho .cabecalho-detalhe-titulo { font-size: 22px; }
+.obra-avisos .banner .btn { margin-left: auto; }
+.pagina-obra .detalhe-lateral { position: static; }
+
+.execucao { display: flex; align-items: center; gap: var(--e-6); margin-bottom: var(--e-4); }
+.execucao-numero {
+  --execucao-cor: var(--cor-primaria);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none;
+  width: 112px; height: 112px; border-radius: 50%;
+  background: conic-gradient(var(--execucao-cor) calc(var(--pct, 0) * 1%), #e7ecf2 0);
+  position: relative;
+}
+.execucao-numero::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--cor-superficie); }
+.execucao-numero strong, .execucao-numero span { position: relative; }
+.execucao-numero strong { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.execucao-numero span { font-size: 12px; color: var(--cor-texto-suave); }
+.execucao-barras { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.execucao-linha { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 10px; }
+.execucao-linha .progresso-pista { height: 10px; }
+.execucao-linha .progresso-texto { min-width: 44px; }
+.execucao-rotulo { font-size: 12.5px; font-weight: 600; color: var(--cor-texto-suave); }
+.execucao-nota { margin: 0; }
+.obra-descricao { margin: 0 0 var(--e-4); padding: 10px 12px; border-radius: var(--raio-medio); background: var(--cor-superficie-2); border: 1px solid var(--cor-borda-suave); white-space: pre-line; }
+.obra-info { padding-top: var(--e-4); border-top: 1px solid var(--cor-borda); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.info-sub { display: block; font-size: 12px; font-weight: 400; color: var(--cor-texto-suave); }
+
+/* ---------- Percurso (passos) ---------- */
+.percurso {
+  list-style: none; margin: 0; padding: 4px 0 0; display: grid;
+  grid-template-columns: repeat(var(--passos, 5), minmax(0, 1fr));
+}
+.percurso-passo {
+  --passo-cor: var(--cor-primaria);
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 0 4px; text-align: center; min-width: 0;
+}
+/* linha que liga ao passo anterior */
+.percurso-passo:not(:first-child)::before {
+  content: ""; position: absolute; top: 14px; right: 50%; width: 100%; height: 3px; border-radius: 3px;
+  background: var(--cor-borda); z-index: 0;
+}
+.percurso-passo.feito:not(:first-child)::before, .percurso-passo.atual:not(:first-child)::before { background: #16a34a; }
+.percurso-passo.atual:not(:first-child)::before { background: linear-gradient(90deg, #16a34a, var(--passo-cor)); }
+.percurso-marca {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--cor-borda-forte); color: var(--cor-texto-fraco); font-size: 12px; font-weight: 700;
+}
+.percurso-passo.feito .percurso-marca { background: #16a34a; border-color: #16a34a; color: #fff; }
+.percurso-passo.atual .percurso-marca {
+  background: var(--passo-cor); border-color: var(--passo-cor); color: #fff;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--passo-cor) 20%, transparent);
+}
+.percurso-rotulo { font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--cor-texto-suave); overflow-wrap: anywhere; }
+.percurso-passo.feito .percurso-rotulo { color: var(--cor-texto); }
+.percurso-passo.atual .percurso-rotulo { color: color-mix(in srgb, var(--passo-cor) 80%, #000); font-weight: 700; }
+.percurso-sub { font-size: 11px; line-height: 1.25; color: var(--cor-texto-fraco); overflow-wrap: anywhere; }
+.percurso-passo.atual .percurso-sub { color: color-mix(in srgb, var(--passo-cor) 75%, #000); font-weight: 600; }
+.percurso-passo.desvio .percurso-marca { animation: pulsarPasso 2s ease-in-out infinite; }
+.percurso-passo.terminal .percurso-rotulo { color: var(--cor-texto); }
+.percurso-passo.terminal::before { background: repeating-linear-gradient(90deg, #94a3b8 0 6px, transparent 6px 11px) !important; }
+@keyframes pulsarPasso {
+  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--passo-cor) 18%, transparent); }
+  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--passo-cor) 8%, transparent); }
+}
+
+.percurso-nota {
+  --passo-cor: var(--cor-primaria);
+  display: flex; flex-direction: column; gap: 6px; margin-top: var(--e-5); padding: 10px 12px;
+  border-radius: var(--raio-medio); border: 1px solid color-mix(in srgb, var(--passo-cor) 25%, var(--cor-borda));
+  border-left: 4px solid var(--passo-cor); background: color-mix(in srgb, var(--passo-cor) 5%, #fff); font-size: 13px;
+}
+.percurso-nota-estado { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.percurso-nota-proximo { display: flex; align-items: flex-start; gap: 6px; color: var(--cor-texto-suave); }
+.percurso-nota-proximo .icone { margin-top: 2px; color: var(--passo-cor); }
+
+/* ---------- Vistorias, ações, local, técnico ---------- */
+.obra-vistorias .tabela td { height: 50px; }
+.obra-vistorias .numero-oc { text-decoration: none; }
+.obra-vistorias .numero-oc:hover { text-decoration: underline; }
+.vistoria-tipo { font-weight: 500; }
+.equipa-vistoria { display: flex; flex-direction: column; gap: 1px; font-size: 12.5px; }
+.equipa-vistoria-membro { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.equipa-vistoria-membro .ponto { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.obra-vistorias .link-botao { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+
+.acoes-obra { gap: var(--e-3); }
+.acao-obra .campo-ajuda { margin-top: 6px; }
+.vistorias-pendentes { display: flex; flex-direction: column; gap: 6px; margin-top: var(--e-4); padding-top: var(--e-3); border-top: 1px solid var(--cor-borda); }
+.vistoria-pendente {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: var(--raio-medio);
+  background: #fff7ed; border: 1px solid #fed7aa; color: var(--cor-texto); font-size: 12.5px; text-decoration: none;
+}
+.vistoria-pendente .icone { color: #ea580c; }
+.vistoria-pendente:hover { border-color: #fdba74; color: var(--cor-texto); }
+
+.obra-local .cartao-cabecalho { align-items: center; }
+.obra-local-morada { margin: var(--e-2) 0 0; }
+.tecnico-responsavel { padding: 0; border: none; }
+.tecnico-telefone { display: inline-flex !important; align-items: center; gap: 4px; margin-top: 2px; text-decoration: none; color: var(--cor-primaria) !important; }
+
+/* ---------- Formulário "Agendar vistoria": seletor de técnicos ---------- */
+.vistoria-local { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 36px; padding: 0 10px; border-radius: var(--raio-medio); background: var(--cor-superficie-2); border: 1px solid var(--cor-borda-suave); font-size: 13px; color: var(--cor-texto-suave); }
+.vistoria-local span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tecnicos-barra { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tecnicos-barra .pesquisa { flex: 1 1 220px; }
+.tecnicos-contagem { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--cor-texto-suave); }
+.tecnicos-contagem.com-selecao { color: var(--cor-primaria); }
+[data-campo="funcionario_ids"] > .campo-rotulo { display: none; }
+[data-campo="funcionario_ids"] .grupo-checkboxes {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 292px; padding: 2px 4px 2px 2px;
+}
+[data-campo="funcionario_ids"] .caixa-verificacao {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio); background: #fff; transition: border-color var(--transicao), background var(--transicao);
+}
+[data-campo="funcionario_ids"] .caixa-verificacao:hover { background: var(--cor-hover); }
+[data-campo="funcionario_ids"] .caixa-verificacao:has(input:checked) {
+  border-color: var(--cor-primaria); background: var(--cor-primaria-clara); box-shadow: 0 0 0 1px var(--cor-primaria);
+}
+[data-campo="funcionario_ids"] .caixa-verificacao.indisponivel:not(:has(input:checked)) { opacity: .6; }
+[data-campo="funcionario_ids"] .caixa-verificacao > span { flex: 1; min-width: 0; }
+.tecnicos-nenhum { grid-column: 1 / -1; margin: 6px 0; }
+.tecnico-opcao { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tecnico-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tecnico-nome { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tecnico-meta { font-size: 11.5px; color: var(--cor-texto-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tecnico-marca {
+  display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #e0f2fe; color: #075985;
+  font-size: 10.5px; font-weight: 700; vertical-align: 1px;
+}
+.tecnico-opcao .chip { flex: none; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Formulário "Nova obra": mapa para escolher o local ---------- */
+.mapa.mapa-escolha { height: 230px; cursor: crosshair; }
+.mapa-escolha-coords { display: flex; align-items: center; gap: 6px; }
+.mapa-escolha-coords .link-botao { margin-left: auto; }
+
+/* ---------- Ecrãs mais pequenos (projetor 1280×720) ---------- */
+@media (max-width: 1365px) {
+  .obras-controlos select.controlo { width: 168px; }
+  .obra-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .execucao { gap: var(--e-5); }
+  .execucao-numero { width: 100px; height: 100px; }
+  .execucao-numero strong { font-size: 25px; }
+  .execucao-linha { grid-template-columns: 104px minmax(0, 1fr); }
+  .percurso-rotulo { font-size: 11.5px; }
+}
+@media (max-width: 1100px) {
+  .obras-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .obras-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-campo="funcionario_ids"] .grupo-checkboxes { grid-template-columns: minmax(0, 1fr); }
+  .execucao { flex-direction: column; align-items: stretch; }
+  .execucao-numero { align-self: center; }
+}
+
+/* ---------- Formulário "Atualizar obra": separador da secção "Dados da obra" ---------- */
+.obra-form-secao {
+  margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--cor-borda-suave);
+  font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--cor-texto-suave);
+}
