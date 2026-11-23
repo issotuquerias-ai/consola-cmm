@@ -1,0 +1,21 @@
+{
+  "name": "consola-cmm-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor da Consola CMM (projeto escolar PAP — simulação de uma consola interna da Câmara Municipal do Montijo)",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "reset": "node src/bd/reset.js",
+    "test": "node --test testes/"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ws": "^8.22.0"
+  }
+}
