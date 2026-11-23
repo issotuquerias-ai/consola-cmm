@@ -49,6 +49,12 @@ Projeto de **PAP** do curso profissional de **Técnico de Gestão e Programaçã
 
 ---
 
+## 📸 Capturas
+
+| Escolha da unidade orgânica | Entrada por perfil |
+|---|---|
+| ![Escolher unidade](docs/screenshots/escolher-unidade.jpg) | ![Login](docs/screenshots/login.jpg) |
+
 ## 🚀 Como executar
 
 Requisitos: **Node.js 22.13+**, Chrome ou Edge, e a app **Expo Go** no telemóvel (na mesma rede Wi-Fi).
